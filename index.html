@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تحميل لانشر ماينكرافت المخصص</title>
+  <title>تحميل لانشر ماينكرافت | v1.0.0</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
@@ -17,8 +17,6 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    
-    /* الهيدر */
     header {
       display: flex; justify-content: space-between; align-items: center;
       max-width: 1100px; margin: 0 auto; padding: 20px;
@@ -31,22 +29,16 @@
       transition: 0.2s;
     }
     .discord-btn:hover { opacity: 0.9; }
-
-    /* القسم الرئيسي (Hero) */
-    .hero {
-      max-width: 900px; margin: 60px auto; padding: 0 20px; text-align: center;
-    }
+    .hero { max-width: 900px; margin: 60px auto; padding: 0 20px; text-align: center; }
     .badge {
       display: inline-block; background: rgba(34, 197, 94, 0.15); color: var(--accent);
       padding: 6px 14px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; margin-bottom: 16px;
     }
     h1 { font-size: 2.6rem; font-weight: 900; margin-bottom: 16px; line-height: 1.2; }
     .hero p { color: var(--muted); font-size: 1.1rem; max-width: 650px; margin: 0 auto 32px; }
-
-    /* صندوق التحميل */
     .download-box {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 30px; max-width: 520px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      padding: 30px; max-width: 540px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     }
     .dl-btn {
       display: block; width: 100%; background: var(--accent); color: #052e16;
@@ -58,19 +50,13 @@
       display: flex; justify-content: space-around; margin-top: 16px;
       color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 14px;
     }
-
-    /* المميزات */
     .features {
       max-width: 1100px; margin: 70px auto; padding: 0 20px;
       display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
     }
-    .feat-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
-    }
+    .feat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
     .feat-card h3 { color: var(--accent); margin-bottom: 8px; font-size: 1.15rem; }
     .feat-card p { color: var(--muted); font-size: 0.95rem; }
-
-    /* تنبيه التشغيل */
     .guide {
       max-width: 800px; margin: 40px auto 80px; padding: 24px;
       background: rgba(234, 179, 8, 0.08); border: 1px solid rgba(234, 179, 8, 0.3);
@@ -78,7 +64,6 @@
     }
     .guide h3 { color: #facc15; margin-bottom: 10px; }
     .guide ol { padding-right: 20px; color: var(--muted); font-size: 0.95rem; }
-
     footer {
       text-align: center; padding: 24px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 0.85rem;
@@ -88,24 +73,22 @@
 <body>
 
   <header>
-    <div class="logo">🟩 اسم اللانشر الخاص بك</div>
-    <!-- ضع رابط سيرفر الديسكورد هنا -->
+    <div class="logo">🟩 لانشر ماينكرافت</div>
     <a href="https://discord.gg" target="_blank" class="discord-btn">انضم للديسكورد</a>
   </header>
 
   <section class="hero">
-    <span class="badge">الإصدار 1.0.0 متاح الآن</span>
+    <span class="badge">الإصدار v1.0.0 متاح الآن</span>
     <h1>تجربة ماينكرافت أسرع وأسهل في مكان واحد</h1>
     <p>لانشر خفيف وسريع يدعم الحسابات الأصلية والأوفلاين، تثبيت المودات والمودباك بضغطة زر، وأداء مستقر بدون تعقيد.</p>
 
     <div class="download-box">
-      <!-- ضع رابط التحميل المباشر لملف اللانشر هنا -->
       <a id="downloadLink" href="https://github.com" class="dl-btn">
-        ⬇ تحميل اللانشر لويندوز (64-bit)
+        ⬇ تحميل مثبّت اللانشر لويندوز (26.6 MB)
       </a>
       <div class="file-info">
         <span>النظام: Windows 10 / 11</span>
-        <span>الحجم: ~45 MB</span>
+        <span>الحجم: 26.6 MB</span>
         <span>الترخيص: مجاني</span>
       </div>
     </div>
@@ -131,16 +114,16 @@
   </section>
 
   <section class="guide">
-    <h3>⚠️ ملاحظة مهمة عند التشغيل لأول مرة</h3>
+    <h3>⚠️ ملاحظة مهمة عند التثبيت لأول مرة</h3>
     <ol>
-      <li>لأن اللانشر جديد، قد يظهر لك تحذير <strong>Windows protected your PC</strong>.</li>
+      <li>لأن برنامج التثبيت جديد، قد يظهر لك تحذير <strong>Windows protected your PC</strong>.</li>
       <li>اضغط على كلمة <strong>More info</strong> (معلومات إضافية).</li>
-      <li>اضغط على زر <strong>Run anyway</strong> (التشغيل على أي حال) وسيعمل اللانشر بشكل طبيعي.</li>
+      <li>اضغط على زر <strong>Run anyway</strong> (التشغيل على أي حال) لبدء التثبيت.</li>
     </ol>
   </section>
 
   <footer>
-    جميع الحقوق محفوظة © 2026 - اسم اللانشر الخاص بك | غير تابع لشركة Mojang أو Microsoft.
+    جميع الحقوق محفوظة © 2026 - لانشر ماينكرافت | غير تابع لشركة Mojang أو Microsoft.
   </footer>
 
 </body>
