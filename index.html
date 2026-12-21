@@ -3,146 +3,390 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تحميل لانشر ماينكرافت | v1.0.0</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <title>لانشر ماينكرافت | البوابة الرسمية</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #0d0f12;
-      --card: #161920;
-      --border: #262b36;
+      --bg: #090b0e;
+      --card: #12161f;
+      --card-2: #181d29;
+      --border: #252c3d;
       --accent: #22c55e;
-      --accent-hover: #16a34a;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --accent-glow: rgba(34, 197, 94, 0.25);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --danger: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    body {
+      background: radial-gradient(circle at top center, #13221a 0%, var(--bg) 55%);
+      color: var(--text); line-height: 1.6; min-height: 100vh;
+    }
     header {
       display: flex; justify-content: space-between; align-items: center;
-      max-width: 1100px; margin: 0 auto; padding: 20px;
-      border-bottom: 1px solid var(--border);
+      max-width: 1150px; margin: 0 auto; padding: 18px 24px;
+      border-bottom: 1px solid var(--border); backdrop-filter: blur(10px);
     }
-    .logo { font-size: 1.4rem; font-weight: 900; color: var(--accent); display: flex; align-items: center; gap: 10px; }
-    .discord-btn {
+    .logo { font-size: 1.5rem; font-weight: 900; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+    .nav-actions { display: flex; gap: 12px; align-items: center; }
+    .btn-discord {
       background: #5865F2; color: #fff; text-decoration: none;
-      padding: 8px 18px; border-radius: 8px; font-weight: 700; font-size: 0.9rem;
-      transition: 0.2s;
+      padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
     }
-    .discord-btn:hover { opacity: 0.9; }
-    .hero { max-width: 900px; margin: 60px auto; padding: 0 20px; text-align: center; }
+    .container { max-width: 1150px; margin: 0 auto; padding: 40px 20px; }
+    .grid-main { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 30px; align-items: start; }
+    @media (max-width: 860px) { .grid-main { grid-template-columns: 1fr; } }
+
     .badge {
-      display: inline-block; background: rgba(34, 197, 94, 0.15); color: var(--accent);
-      padding: 6px 14px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; margin-bottom: 16px;
+      display: inline-block; background: var(--accent-glow); color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 6px 16px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; margin-bottom: 16px;
     }
-    h1 { font-size: 2.6rem; font-weight: 900; margin-bottom: 16px; line-height: 1.2; }
-    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 650px; margin: 0 auto 32px; }
-    .download-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 30px; max-width: 540px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    h1 { font-size: 2.7rem; font-weight: 900; line-height: 1.2; margin-bottom: 16px; }
+    .subtitle { color: var(--muted); font-size: 1.1rem; margin-bottom: 28px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 28px; box-shadow: 0 15px 35px rgba(0,0,0,0.45);
     }
     .dl-btn {
       display: block; width: 100%; background: var(--accent); color: #052e16;
-      text-decoration: none; padding: 16px; border-radius: 12px;
-      font-size: 1.2rem; font-weight: 900; transition: 0.2s; cursor: pointer;
+      text-decoration: none; text-align: center; padding: 16px; border-radius: 12px;
+      font-size: 1.2rem; font-weight: 900; transition: 0.2s; box-shadow: 0 0 25px var(--accent-glow);
     }
-    .dl-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
-    .file-info {
-      display: flex; justify-content: space-around; margin-top: 16px;
-      color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 14px;
+    .dl-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .meta-row {
+      display: flex; justify-content: space-between; margin-top: 16px; padding-top: 14px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem;
     }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; background: var(--card-2); padding: 6px; border-radius: 12px; }
+    .tab-btn {
+      flex: 1; padding: 10px; border: none; border-radius: 8px; background: transparent;
+      color: var(--muted); font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .tab-btn.active { background: var(--accent); color: #052e16; }
+
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+    input[type="text"], input[type="password"], input[type="file"] {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); font-size: 0.95rem; outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    .btn-primary {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      background: var(--accent); color: #052e16; font-weight: 900; font-size: 1rem; cursor: pointer;
+    }
+    .btn-secondary {
+      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--card-2); color: var(--text); font-weight: 700; cursor: pointer; margin-top: 8px;
+    }
+    .msg { margin-top: 12px; font-size: 0.9rem; font-weight: 700; text-align: center; }
+    .msg.err { color: var(--danger); }
+    .msg.ok { color: var(--accent); }
+
+    .skin-preview-box {
+      display: flex; align-items: center; gap: 16px; background: var(--card-2);
+      padding: 14px; border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--border);
+    }
+    .skin-avatar { width: 56px; height: 56px; border-radius: 8px; image-rendering: pixelated; background: #000; }
+
     .features {
-      max-width: 1100px; margin: 70px auto; padding: 0 20px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px; margin-top: 50px;
     }
-    .feat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    .feat-card h3 { color: var(--accent); margin-bottom: 8px; font-size: 1.15rem; }
-    .feat-card p { color: var(--muted); font-size: 0.95rem; }
-    .guide {
-      max-width: 800px; margin: 40px auto 80px; padding: 24px;
-      background: rgba(234, 179, 8, 0.08); border: 1px solid rgba(234, 179, 8, 0.3);
-      border-radius: 14px;
-    }
-    .guide h3 { color: #facc15; margin-bottom: 10px; }
-    .guide ol { padding-right: 20px; color: var(--muted); font-size: 0.95rem; }
-    footer {
-      text-align: center; padding: 24px; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.85rem;
-    }
+    .feat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .feat-card h3 { color: var(--accent); margin-bottom: 6px; }
+    .feat-card p { color: var(--muted); font-size: 0.92rem; }
+    footer { text-align: center; padding: 24px; border-top: 1px solid var(--border); color: var(--muted); margin-top: 60px; font-size: 0.85rem; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="logo">🟩 لانشر ماينكرافت</div>
-    <a id="discordLink" href="#" target="_blank" class="discord-btn">انضم للديسكورد</a>
+    <div class="nav-actions">
+      <a id="discordLink" href="https://discord.gg" target="_blank" class="btn-discord">انضم للديسكورد</a>
+    </div>
   </header>
 
-  <section class="hero">
-    <span class="badge">الإصدار v1.0.0 متاح الآن</span>
-    <h1>تجربة ماينكرافت أسرع وأسهل في مكان واحد</h1>
-    <p>لانشر خفيف وسريع يدعم الحسابات الأصلية والأوفلاين، تثبيت المودات والمودباك بضغطة زر، وأداء مستقر بدون تعقيد.</p>
+  <div class="container">
+    <div class="grid-main">
+      <div>
+        <span id="versionBadge" class="badge">الإصدار v1.0.0 متاح الآن</span>
+        <h1>عالم ماينكرافت بالكامل في لانشر واحد</h1>
+        <p class="subtitle">أنشئ حسابك الخاص، اختر سكنك، وثبّت المودات والمودباك بضغطة زر مع مزامنة تلقائية بين الموقع واللانشر.</p>
 
-    <div class="download-box">
-      <a id="downloadLink" href="#" class="dl-btn">
-        ⬇ تحميل مثبّت اللانشر لويندوز (26.6 MB)
-      </a>
-      <div class="file-info">
-        <span>النظام: Windows 10 / 11</span>
-        <span>الحجم: 26.6 MB</span>
-        <span>الترخيص: مجاني</span>
+        <div class="card">
+          <a id="downloadLink" href="https://github.com" class="dl-btn">⬇ تحميل مثبّت اللانشر لويندوز (26.6 MB)</a>
+          <div class="meta-row">
+            <span>النظام: Windows 10 / 11</span>
+            <span id="fileSizeText">الحجم: 26.6 MB</span>
+            <span>التحديث: تلقائي</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="authSection">
+          <div class="tabs">
+            <button class="tab-btn active" id="tabRegister" onclick="switchAuthTab('register')">حساب جديد</button>
+            <button class="tab-btn" id="tabLogin" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+          </div>
+
+          <div class="input-group">
+            <label>اسم اللاعب (إنجليزي بدون مسافات)</label>
+            <input type="text" id="authUsername" placeholder="مثال: Ahmed_Pro" />
+          </div>
+          <div class="input-group">
+            <label>كلمة المرور</label>
+            <input type="password" id="authPassword" placeholder="••••••••" />
+          </div>
+          <button class="btn-primary" id="authSubmitBtn" onclick="handleAuth()">إنشاء الحساب</button>
+          <div id="authMsg" class="msg"></div>
+        </div>
+
+        <div id="profileSection" style="display:none;">
+          <div class="skin-preview-box">
+            <img id="userAvatar" class="skin-avatar" src="https://mc-heads.net" alt="Avatar" />
+            <div>
+              <h3 id="loggedUsername" style="color:var(--accent);">Player</h3>
+              <span style="font-size:0.82rem; color:var(--muted);">مرتبط باللانشر تلقائيًا ✓</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>تغيير اسم الحساب (إذا كان محجوزًا سيقترح اسمًا بديلاً)</label>
+            <input type="text" id="newUsernameInput" placeholder="اكتب الاسم الجديد..." />
+            <button class="btn-secondary" onclick="updateUsername()">حفظ الاسم الجديد</button>
+          </div>
+
+          <div class="input-group" style="margin-top:14px;">
+            <label>رفع سكن مخصص (ملف PNG بأبعاد 64x64)</label>
+            <input type="file" id="skinFileInput" accept="image/png" />
+            <button class="btn-primary" style="margin-top:8px;" onclick="uploadSkin()">رفع وتطبيق السكن</button>
+          </div>
+
+          <button class="btn-secondary" style="color:var(--danger);" onclick="logoutUser()">تسجيل الخروج</button>
+          <div id="profileMsg" class="msg"></div>
+        </div>
       </div>
     </div>
-  </section>
 
-  <section class="features">
-    <div class="feat-card">
-      <h3>⚡ تشغيل سريع وخفيف</h3>
-      <p>واجهة بسيطة لا تستهلك موارد الجهاز وتعمل بسلاسة على الأجهزة الضعيفة والمتوسطة.</p>
+    <div class="features">
+      <div class="feat-card">
+        <h3>⚡ مزامنة الحساب والسكن</h3>
+        <p>سجّل دخولك في اللانشر بنفس حساب الموقع ليظهر اسمك وسكنك تلقائيًا داخل اللعبة.</p>
+      </div>
+      <div class="feat-card">
+        <h3>📦 دعم Fabric و Forge</h3>
+        <p>تثبيت وإدارة المودات وحزم المودباك بضغطة زر دون تعقيد.</p>
+      </div>
+      <div class="feat-card">
+        <h3>🔄 تحديث تلقائي</h3>
+        <p>يتحقق اللانشر من وجود تحديثات جديدة على الموقع ويثبتها تلقائيًا.</p>
+      </div>
+      <div class="feat-card">
+        <h3>🔑 دخول مرن</h3>
+        <p>يدعم حسابات الموقع المخصصة، حسابات مايكروسوفت الأصلية، والوضع الأوفلاين.</p>
+      </div>
     </div>
-    <div class="feat-card">
-      <h3>🔑 دخول مرن</h3>
-      <p>يدعم تسجيل الدخول بحساب مايكروسوفت الأصلي أو اللعب بحساب أوفلاين بسهولة.</p>
-    </div>
-    <div class="feat-card">
-      <h3>📦 دعم المودات والمودباك</h3>
-      <p>تثبيت وإدارة Fabric و Forge وإضافة حزم المودات مباشرة دون نقل ملفات يدويًا.</p>
-    </div>
-    <div class="feat-card">
-      <h3>🔄 تحديثات مستمرة</h3>
-      <p>إضافة مزايا وإصلاحات دورية لضمان أفضل استقرار أثناء اللعب.</p>
-    </div>
-  </section>
-
-  <section class="guide">
-    <h3>⚠️ ملاحظة مهمة عند التثبيت لأول مرة</h3>
-    <ol>
-      <li>لأن برنامج التثبيت جديد، قد يظهر لك تحذير <strong>Windows protected your PC</strong>.</li>
-      <li>اضغط على كلمة <strong>More info</strong> (معلومات إضافية).</li>
-      <li>اضغط على زر <strong>Run anyway</strong> (التشغيل على أي حال) لبدء التثبيت.</li>
-    </ol>
-  </section>
+  </div>
 
   <footer>
     جميع الحقوق محفوظة © 2026 - لانشر ماينكرافت | غير تابع لشركة Mojang أو Microsoft.
   </footer>
 
   <script>
-    const domain = "github" + ".com";
-    const discordDomain = "discord" + ".gg";
-    const user = "recsowrd-rgb";
-    const repo = "tag_LAUNCHER";
-    const tag = "v1.0.0";
-    const file = "MinecraftLauncher_Setup.exe";
-    const discordCode = "WP32MmPmB";
+    const ghUser = "recsowrd-rgb";
+    const ghRepo = "tag_LAUNCHER";
+    const fallbackTag = "v1.0.0";
+    const fileName = "MinecraftLauncher_Setup.exe";
 
-    document.getElementById("downloadLink").href =
-      "https://" + domain + "/" + user + "/" + repo + "/releases/download/" + tag + "/" + file;
+    const dlLink = document.getElementById("downloadLink");
+    dlLink.href = `https://github.com{ghUser}/${ghRepo}/releases/download/${fallbackTag}/${fileName}`;
 
-    document.getElementById("discordLink").href =
-      "https://" + discordDomain + "/" + discordCode;
+    fetch(`https://github.com{ghUser}/${ghRepo}/releases/latest`)
+      .then(r => r.json())
+      .then(data => {
+        if (data.tag_name) {
+          document.getElementById("versionBadge").textContent = `الإصدار ${data.tag_name} متاح الآن`;
+          const asset = (data.assets || []).find(a => a.name.endsWith(".exe"));
+          if (asset) {
+            const mb = (asset.size / (1024 * 1024)).toFixed(1);
+            dlLink.href = asset.browser_download_url;
+            dlLink.textContent = `⬇ تحميل مثبّت اللانشر لويندوز (${mb} MB)`;
+            document.getElementById("fileSizeText").textContent = `الحجم: ${mb} MB`;
+          }
+        }
+      }).catch(() => {});
+
+    const SUPABASE_URL = "https://supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpncGV5a3NlZ2lqZmx1bXB6ZWl1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NTc1NzAsImV4cCI6MjExMzQzMzU3MH0.wNZJL_76M5CsP7j8hpFDbU4yHJXBv8PfdD1Kls4LdpE";
+    let authMode = "register";
+    let currentUser = JSON.parse(localStorage.getItem("mc_portal_user") || "null");
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("tabRegister").classList.toggle("active", mode === "register");
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("authSubmitBtn").textContent = mode === "register" ? "إنشاء الحساب" : "دخول";
+      document.getElementById("authMsg").textContent = "";
+    }
+
+    async function hashPass(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function sbFetch(path, opts = {}) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        ...opts,
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=representation",
+          ...(opts.headers || {})
+        }
+      });
+      return res.json();
+    }
+
+    async function handleAuth() {
+      const msg = document.getElementById("authMsg");
+      const rawUser = document.getElementById("authUsername").value.trim().replace(/[^a-zA-Z0-9_]/g, "");
+      const pass = document.getElementById("authPassword").value;
+
+      if (rawUser.length < 3 || pass.length < 4) {
+        msg.className = "msg err";
+        msg.textContent = "الاسم يجب أن يكون 3 أحرف إنجليزية على الأقل وكلمة المرور 4 أحرف.";
+        return;
+      }
+
+      const pHash = await hashPass(pass);
+
+      if (authMode === "register") {
+        const existing = await sbFetch(`players?username=ilike.${rawUser}`);
+        if (existing && existing.length > 0) {
+          const suggested = `${rawUser}_${Math.floor(100 + Math.random() * 899)}`;
+          document.getElementById("authUsername").value = suggested;
+          msg.className = "msg err";
+          msg.textContent = `الاسم "${rawUser}" مستخدم بالفعل! تم اقتراح اسم جديد (${suggested})، اضغط إنشاء الحساب للتأكيد.`;
+          return;
+        }
+
+        const created = await sbFetch("players", {
+          method: "POST",
+          body: JSON.stringify({ username: rawUser, password_hash: pHash })
+        });
+
+        if (created && created[0]) {
+          loginSuccess(created[0]);
+        } else {
+          msg.className = "msg err";
+          msg.textContent = "حدث خطأ أثناء إنشاء الحساب، تأكد من وضع مفتاح anon الصحيح.";
+        }
+      } else {
+        const found = await sbFetch(`players?username=eq.${rawUser}&password_hash=eq.${pHash}`);
+        if (found && found.length > 0) {
+          loginSuccess(found[0]);
+        } else {
+          msg.className = "msg err";
+          msg.textContent = "اسم اللاعب أو كلمة المرور غير صحيحة.";
+        }
+      }
+    }
+
+    function loginSuccess(user) {
+      currentUser = user;
+      localStorage.setItem("mc_portal_user", JSON.stringify(user));
+      renderProfile();
+    }
+
+    function renderProfile() {
+      if (!currentUser) return;
+      document.getElementById("authSection").style.display = "none";
+      document.getElementById("profileSection").style.display = "block";
+      document.getElementById("loggedUsername").textContent = currentUser.username;
+      document.getElementById("newUsernameInput").value = currentUser.username;
+      document.getElementById("userAvatar").src = `https://mc-heads.net{currentUser.username}/64`;
+    }
+
+    async function updateUsername() {
+      const msg = document.getElementById("profileMsg");
+      const newName = document.getElementById("newUsernameInput").value.trim().replace(/[^a-zA-Z0-9_]/g, "");
+      if (newName.length < 3) return;
+
+      const existing = await sbFetch(`players?username=ilike.${newName}`);
+      if (existing && existing.length > 0 && existing[0].id !== currentUser.id) {
+        const alt = `${newName}_${Math.floor(100 + Math.random() * 899)}`;
+        document.getElementById("newUsernameInput").value = alt;
+        msg.className = "msg err";
+        msg.textContent = `الاسم محجوز! جرب الاسم المقترح: ${alt}`;
+        return;
+      }
+
+      const updated = await sbFetch(`players?id=eq.${currentUser.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ username: newName })
+      });
+      if (updated && updated[0]) {
+        currentUser = updated[0];
+        localStorage.setItem("mc_portal_user", JSON.stringify(currentUser));
+        renderProfile();
+        msg.className = "msg ok";
+        msg.textContent = "تم تحديث اسم حسابك بنجاح!";
+      }
+    }
+
+    async function uploadSkin() {
+      const msg = document.getElementById("profileMsg");
+      const file = document.getElementById("skinFileInput").files[0];
+      if (!file) {
+        msg.className = "msg err";
+        msg.textContent = "اختر ملف سكن PNG أولًا.";
+        return;
+      }
+
+      const path = `${currentUser.id}_${Date.now()}.png`;
+      const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/skins/${path}`, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Content-Type": "image/png"
+        },
+        body: file
+      });
+
+      if (upRes.ok) {
+        const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/skins/${path}`;
+        const updated = await sbFetch(`players?id=eq.${currentUser.id}`, {
+          method: "PATCH",
+          body: JSON.stringify({ skin_url: publicUrl })
+        });
+        if (updated && updated[0]) {
+          currentUser = updated[0];
+          localStorage.setItem("mc_portal_user", JSON.stringify(currentUser));
+          msg.className = "msg ok";
+          msg.textContent = "تم رفع السكن وربطه بحسابك بنجاح!";
+        }
+      } else {
+        msg.className = "msg err";
+        msg.textContent = "فشل رفع السكن، تأكد من صلاحيات مجلد skins.";
+      }
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem("mc_portal_user");
+      document.getElementById("profileSection").style.display = "none";
+      document.getElementById("authSection").style.display = "block";
+    }
+
+    if (currentUser) renderProfile();
   </script>
-
 </body>
 </html>
