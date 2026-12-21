@@ -129,6 +129,8 @@
   </footer>
 
   <script>
+    const domain = "github" + ".com";
+    const discordDomain = "discord" + ".gg";
     const user = "recsowrd-rgb";
     const repo = "tag_LAUNCHER";
     const tag = "v1.0.0";
@@ -136,10 +138,10 @@
     const discordCode = "WP32MmPmB";
 
     document.getElementById("downloadLink").href =
-      "https://github.com" + user + "/" + repo + "/releases/download/" + tag + "/" + file;
+      "https://" + domain + "/" + user + "/" + repo + "/releases/download/" + tag + "/" + file;
 
     document.getElementById("discordLink").href =
-      "https://discord.gg" + discordCode;
+      "https://" + discordDomain + "/" + discordCode;
   </script>
 
 </body>
