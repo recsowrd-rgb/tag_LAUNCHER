@@ -114,15 +114,15 @@
   <div class="container">
     <div class="grid-main">
       <div>
-        <span id="versionBadge" class="badge">الإصدار v1.0.0 متاح الآن</span>
+        <span id="versionBadge" class="badge">الإصدار v1.1.0 متاح الآن</span>
         <h1>عالم ماينكرافت بالكامل في لانشر واحد</h1>
         <p class="subtitle">أنشئ حسابك الخاص، اختر سكنك، وثبّت المودات والمودباك بضغطة زر مع مزامنة تلقائية بين الموقع واللانشر.</p>
 
         <div class="card">
-          <a id="downloadLink" href="#" class="dl-btn">⬇ تحميل مثبّت اللانشر لويندوز (26.6 MB)</a>
+          <a id="downloadLink" href="#" class="dl-btn">⬇ تحميل مثبّت اللانشر لويندوز</a>
           <div class="meta-row">
             <span>النظام: Windows 10 / 11</span>
-            <span id="fileSizeText">الحجم: 26.6 MB</span>
+            <span id="fileSizeText">الحجم: ~27 MB</span>
             <span>التحديث: تلقائي</span>
           </div>
         </div>
@@ -302,7 +302,7 @@
           msg.textContent = "خطأ Supabase: " + JSON.stringify(created);
         }
       } else {
-        const found = await sbFetch("players?username=eq." + rawUser + "&password_hash=eq." + pHash);
+        const found = await sbFetch("players?username=ilike." + rawUser + "&password_hash=eq." + pHash);
         if (Array.isArray(found) && found.length > 0) {
           loginSuccess(found[0]);
         } else {
@@ -363,19 +363,20 @@
         return;
       }
 
-      const path = currentUser.id + "_" + Date.now() + ".png";
+      const path = currentUser.username + ".png";
       const upRes = await fetch(SUPABASE_URL + "/storage/v1/object/skins/" + path, {
         method: "POST",
         headers: {
           "apikey": SUPABASE_KEY,
           "Authorization": "Bearer " + SUPABASE_KEY,
-          "Content-Type": "image/png"
+          "Content-Type": "image/png",
+          "x-upsert": "true"
         },
         body: file
       });
 
       if (upRes.ok) {
-        const publicUrl = SUPABASE_URL + "/storage/v1/object/public/skins/" + path;
+        const publicUrl = SUPABASE_URL + "/storage/v1/object/public/skins/" + path + "?t=" + Date.now();
         const updated = await sbFetch("players?id=eq." + currentUser.id, {
           method: "PATCH",
           body: JSON.stringify({ skin_url: publicUrl })
@@ -384,7 +385,7 @@
           currentUser = updated[0];
           localStorage.setItem("mc_portal_user", JSON.stringify(currentUser));
           msg.className = "msg ok";
-          msg.textContent = "تم رفع السكن وربطه بحسابك بنجاح!";
+          msg.textContent = "تم رفع السكن وتطبيقه على حسابك بنجاح!";
         }
       } else {
         const errTxt = await upRes.text();
