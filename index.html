@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تحميل لانشر ماينكرافت | v1.0.0</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
@@ -43,7 +45,7 @@
     .dl-btn {
       display: block; width: 100%; background: var(--accent); color: #052e16;
       text-decoration: none; padding: 16px; border-radius: 12px;
-      font-size: 1.2rem; font-weight: 900; transition: 0.2s;
+      font-size: 1.2rem; font-weight: 900; transition: 0.2s; cursor: pointer;
     }
     .dl-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
     .file-info {
@@ -74,7 +76,7 @@
 
   <header>
     <div class="logo">🟩 لانشر ماينكرافت</div>
-    <a href="https://discord.gg" target="_blank" class="discord-btn">انضم للديسكورد</a>
+    <a id="discordLink" href="#" target="_blank" class="discord-btn">انضم للديسكورد</a>
   </header>
 
   <section class="hero">
@@ -83,7 +85,7 @@
     <p>لانشر خفيف وسريع يدعم الحسابات الأصلية والأوفلاين، تثبيت المودات والمودباك بضغطة زر، وأداء مستقر بدون تعقيد.</p>
 
     <div class="download-box">
-      <a id="downloadLink" href="https://github.com" class="dl-btn">
+      <a id="downloadLink" href="#" class="dl-btn">
         ⬇ تحميل مثبّت اللانشر لويندوز (26.6 MB)
       </a>
       <div class="file-info">
@@ -125,6 +127,20 @@
   <footer>
     جميع الحقوق محفوظة © 2026 - لانشر ماينكرافت | غير تابع لشركة Mojang أو Microsoft.
   </footer>
+
+  <script>
+    const user = "recsowrd-rgb";
+    const repo = "tag_LAUNCHER";
+    const tag = "v1.0.0";
+    const file = "MinecraftLauncher_Setup.exe";
+    const discordCode = "WP32MmPmB";
+
+    document.getElementById("downloadLink").href =
+      "https://github.com" + user + "/" + repo + "/releases/download/" + tag + "/" + file;
+
+    document.getElementById("discordLink").href =
+      "https://discord.gg" + discordCode;
+  </script>
 
 </body>
 </html>
