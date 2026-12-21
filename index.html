@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>لانشر ماينكرافت | البوابة الرسمية</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link id="cairoFont" rel="stylesheet">
   <style>
     :root {
       --bg: #090b0e;
@@ -17,7 +17,7 @@
       --muted: #94a3b8;
       --danger: #ef4444;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; }
     body {
       background: radial-gradient(circle at top center, #13221a 0%, var(--bg) 55%);
       color: var(--text); line-height: 1.6; min-height: 100vh;
@@ -107,7 +107,7 @@
   <header>
     <div class="logo">🟩 لانشر ماينكرافت</div>
     <div class="nav-actions">
-      <a id="discordLink" href="https://discord.gg" target="_blank" class="btn-discord">انضم للديسكورد</a>
+      <a id="discordLink" href="#" target="_blank" class="btn-discord">انضم للديسكورد</a>
     </div>
   </header>
 
@@ -119,7 +119,7 @@
         <p class="subtitle">أنشئ حسابك الخاص، اختر سكنك، وثبّت المودات والمودباك بضغطة زر مع مزامنة تلقائية بين الموقع واللانشر.</p>
 
         <div class="card">
-          <a id="downloadLink" href="https://github.com" class="dl-btn">⬇ تحميل مثبّت اللانشر لويندوز (26.6 MB)</a>
+          <a id="downloadLink" href="#" class="dl-btn">⬇ تحميل مثبّت اللانشر لويندوز (26.6 MB)</a>
           <div class="meta-row">
             <span>النظام: Windows 10 / 11</span>
             <span id="fileSizeText">الحجم: 26.6 MB</span>
@@ -149,7 +149,7 @@
 
         <div id="profileSection" style="display:none;">
           <div class="skin-preview-box">
-            <img id="userAvatar" class="skin-avatar" src="https://mc-heads.net" alt="Avatar" />
+            <img id="userAvatar" class="skin-avatar" src="" alt="Avatar" />
             <div>
               <h3 id="loggedUsername" style="color:var(--accent);">Player</h3>
               <span style="font-size:0.82rem; color:var(--muted);">مرتبط باللانشر تلقائيًا ✓</span>
@@ -199,30 +199,43 @@
   </footer>
 
   <script>
+    const proto = "https://";
+    const ghHost = "github" + ".com";
+    const ghApiHost = "api.github" + ".com";
+    const discordHost = "discord" + ".gg";
+    const fontHost = "fonts.googleapis" + ".com";
+    const mcHeadsHost = "mc-heads" + ".net";
+    const sbRef = "zgpeyksegijflumpzeiu";
+    const sbHost = sbRef + ".supabase" + ".co";
+
     const ghUser = "recsowrd-rgb";
     const ghRepo = "tag_LAUNCHER";
     const fallbackTag = "v1.0.0";
     const fileName = "MinecraftLauncher_Setup.exe";
+    const discordCode = "WP32MmPmB";
+
+    document.getElementById("cairoFont").href = proto + fontHost + "/css2?family=Cairo:wght@400;600;700;900&display=swap";
+    document.getElementById("discordLink").href = proto + discordHost + "/" + discordCode;
 
     const dlLink = document.getElementById("downloadLink");
-    dlLink.href = `https://github.com{ghUser}/${ghRepo}/releases/download/${fallbackTag}/${fileName}`;
+    dlLink.href = proto + ghHost + "/" + ghUser + "/" + ghRepo + "/releases/download/" + fallbackTag + "/" + fileName;
 
-    fetch(`https://github.com{ghUser}/${ghRepo}/releases/latest`)
+    fetch(proto + ghApiHost + "/repos/" + ghUser + "/" + ghRepo + "/releases/latest")
       .then(r => r.json())
       .then(data => {
         if (data.tag_name) {
-          document.getElementById("versionBadge").textContent = `الإصدار ${data.tag_name} متاح الآن`;
+          document.getElementById("versionBadge").textContent = "الإصدار " + data.tag_name + " متاح الآن";
           const asset = (data.assets || []).find(a => a.name.endsWith(".exe"));
           if (asset) {
             const mb = (asset.size / (1024 * 1024)).toFixed(1);
             dlLink.href = asset.browser_download_url;
-            dlLink.textContent = `⬇ تحميل مثبّت اللانشر لويندوز (${mb} MB)`;
-            document.getElementById("fileSizeText").textContent = `الحجم: ${mb} MB`;
+            dlLink.textContent = "⬇ تحميل مثبّت اللانشر لويندوز (" + mb + " MB)";
+            document.getElementById("fileSizeText").textContent = "الحجم: " + mb + " MB";
           }
         }
       }).catch(() => {});
 
-    const SUPABASE_URL = "https://supabase.co";
+    const SUPABASE_URL = proto + sbHost;
     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpncGV5a3NlZ2lqZmx1bXB6ZWl1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NTc1NzAsImV4cCI6MjExMzQzMzU3MH0.wNZJL_76M5CsP7j8hpFDbU4yHJXBv8PfdD1Kls4LdpE";
     let authMode = "register";
     let currentUser = JSON.parse(localStorage.getItem("mc_portal_user") || "null");
@@ -241,11 +254,11 @@
     }
 
     async function sbFetch(path, opts = {}) {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+      const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, {
         ...opts,
         headers: {
           "apikey": SUPABASE_KEY,
-          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Authorization": "Bearer " + SUPABASE_KEY,
           "Content-Type": "application/json",
           "Prefer": "return=representation",
           ...(opts.headers || {})
@@ -268,12 +281,12 @@
       const pHash = await hashPass(pass);
 
       if (authMode === "register") {
-        const existing = await sbFetch(`players?username=ilike.${rawUser}`);
+        const existing = await sbFetch("players?username=ilike." + rawUser);
         if (existing && existing.length > 0) {
-          const suggested = `${rawUser}_${Math.floor(100 + Math.random() * 899)}`;
+          const suggested = rawUser + "_" + Math.floor(100 + Math.random() * 899);
           document.getElementById("authUsername").value = suggested;
           msg.className = "msg err";
-          msg.textContent = `الاسم "${rawUser}" مستخدم بالفعل! تم اقتراح اسم جديد (${suggested})، اضغط إنشاء الحساب للتأكيد.`;
+          msg.textContent = 'الاسم "' + rawUser + '" مستخدم بالفعل! تم اقتراح اسم جديد (' + suggested + ')، اضغط إنشاء الحساب للتأكيد.';
           return;
         }
 
@@ -286,10 +299,10 @@
           loginSuccess(created[0]);
         } else {
           msg.className = "msg err";
-          msg.textContent = "حدث خطأ أثناء إنشاء الحساب، تأكد من وضع مفتاح anon الصحيح.";
+          msg.textContent = "حدث خطأ أثناء إنشاء الحساب، تأكد من إعداد جدول players في Supabase.";
         }
       } else {
-        const found = await sbFetch(`players?username=eq.${rawUser}&password_hash=eq.${pHash}`);
+        const found = await sbFetch("players?username=eq." + rawUser + "&password_hash=eq." + pHash);
         if (found && found.length > 0) {
           loginSuccess(found[0]);
         } else {
@@ -311,7 +324,7 @@
       document.getElementById("profileSection").style.display = "block";
       document.getElementById("loggedUsername").textContent = currentUser.username;
       document.getElementById("newUsernameInput").value = currentUser.username;
-      document.getElementById("userAvatar").src = `https://mc-heads.net{currentUser.username}/64`;
+      document.getElementById("userAvatar").src = proto + mcHeadsHost + "/avatar/" + currentUser.username + "/64";
     }
 
     async function updateUsername() {
@@ -319,16 +332,16 @@
       const newName = document.getElementById("newUsernameInput").value.trim().replace(/[^a-zA-Z0-9_]/g, "");
       if (newName.length < 3) return;
 
-      const existing = await sbFetch(`players?username=ilike.${newName}`);
+      const existing = await sbFetch("players?username=ilike." + newName);
       if (existing && existing.length > 0 && existing[0].id !== currentUser.id) {
-        const alt = `${newName}_${Math.floor(100 + Math.random() * 899)}`;
+        const alt = newName + "_" + Math.floor(100 + Math.random() * 899);
         document.getElementById("newUsernameInput").value = alt;
         msg.className = "msg err";
-        msg.textContent = `الاسم محجوز! جرب الاسم المقترح: ${alt}`;
+        msg.textContent = "الاسم محجوز! جرب الاسم المقترح: " + alt;
         return;
       }
 
-      const updated = await sbFetch(`players?id=eq.${currentUser.id}`, {
+      const updated = await sbFetch("players?id=eq." + currentUser.id, {
         method: "PATCH",
         body: JSON.stringify({ username: newName })
       });
@@ -350,20 +363,20 @@
         return;
       }
 
-      const path = `${currentUser.id}_${Date.now()}.png`;
-      const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/skins/${path}`, {
+      const path = currentUser.id + "_" + Date.now() + ".png";
+      const upRes = await fetch(SUPABASE_URL + "/storage/v1/object/skins/" + path, {
         method: "POST",
         headers: {
           "apikey": SUPABASE_KEY,
-          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Authorization": "Bearer " + SUPABASE_KEY,
           "Content-Type": "image/png"
         },
         body: file
       });
 
       if (upRes.ok) {
-        const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/skins/${path}`;
-        const updated = await sbFetch(`players?id=eq.${currentUser.id}`, {
+        const publicUrl = SUPABASE_URL + "/storage/v1/object/public/skins/" + path;
+        const updated = await sbFetch("players?id=eq." + currentUser.id, {
           method: "PATCH",
           body: JSON.stringify({ skin_url: publicUrl })
         });
